@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Durjoy SD Apurbo</title>
+</head>
+<body>
+    <h1>Welcome to Durjoy SD Apurbo</h1>
+    <p>This is my own website!</p>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মন ভালো করার জগৎ 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg,#fff0f6,#eeeaff,#e6f7ff);
+  color: #292443;
+  min-height: 100vh;
+  transition: background .4s;
+}
+
+header {
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: #8055c9;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 12px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #59477c;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 18px 45px;
+}
+
+.hero h1 {
+  font-size: clamp(30px,7vw,52px);
+  margin-bottom: 15px;
+  color: #6945a5;
+}
+
+.hero p {
+  line-height: 1.9;
+  max-width: 550px;
+  margin: auto;
+  color: #645c77;
+}
+
+.emoji {
+  font-size: 65px;
+  margin-bottom: 15px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.container {
+  width: 92%;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(255,255,255,.85);
+  border: 1px solid #ffffff;
+  border-radius: 22px;
+  padding: 25px 18px;
+  margin: 22px 0;
+  box-shadow: 0 10px 35px #57408012;
+  text-align: center;
+}
+
+h2 {
+  color: #7952b7;
+  margin-bottom: 17px;
+}
+
+.moods {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mood {
+  border: 2px solid transparent;
+  background: #f4efff;
+  border-radius: 16px;
+  padding: 15px;
+  min-width: 85px;
+  cursor: pointer;
+  font-size: 27px;
+}
+
+.mood span {
+  display: block;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.mood.active {
+  border-color: #9c73df;
+  background: #e9dcff;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 30px;
+  padding: 13px 23px;
+  background: linear-gradient(100deg,#a36be2,#e77caf);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 8px 4px;
+  box-shadow: 0 5px 15px #9a66cf33;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.result {
+  background: #f7f0ff;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 17px;
+  line-height: 1.9;
+  min-height: 65px;
+}
+
+.quote {
+  font-size: 20px;
+  line-height: 1.9;
+  color: #6945a5;
+  padding: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #776b8d;
+  line-height: 2;
+}
+
+#gameResult {
+  font-size: 20px;
+  min-height: 35px;
+  margin: 10px;
+}
+
+@media(max-width:450px) {
+  .card { padding: 22px 12px; }
+  nav { gap: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌈 মন ভালো করার জগৎ</div>
+  <nav>
+    <a href="#home">হোম</a>
+    <a href="#mood">মনের খবর</a>
+    <a href="#quote">অনুপ্রেরণা</a>
+    <a href="#game">খেলা</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="emoji">🌻</div>
+  <h1>হাসুন, জীবন সুন্দর!</h1>
+  <p>
+    প্রতিটি দিন নতুন একটি সুযোগ।
+    একটু হাসুন, নিজের যত্ন নিন,
+    আর মনে রাখুন—আপনি গুরুত্বপূর্ণ। 💖
+  </p>
+  <button onclick="surprise()">আমাকে চমকে দিন ✨</button>
+  <div class="result" id="surprise">
+    আপনার জন্য অপেক্ষা করছে একটি সুন্দর চমক!
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card" id="mood">
+  <h2>আজ আপনার মন কেমন? 💗</h2>
+  <p>আপনার মনের অবস্থাটি বেছে নিন।</p>
+  <br>
+
+  <div class="moods">
+    <button class="mood" onclick="chooseMood(this,'খুশি')">
+      😊<span>খুশি</span>
+    </button>
+    <button class="mood" onclick="chooseMood(this,'মন খারাপ')">
+      😔<span>মন খারাপ</span>
+    </button>
+    <button class="mood" onclick="chooseMood(this,'ক্লান্ত')">
+      😴<span>ক্লান্ত</span>
+    </button>
+    <button class="mood" onclick="chooseMood(this,'উৎসাহী')">
+      🤩<span>উৎসাহী</span>
+    </button>
+  </div>
+
+  <div class="result" id="moodResult">
+    আপনার মনের কথা শুনতে প্রস্তুত আছি। 🌸
+  </div>
+</section>
+
+<section class="card" id="quote">
+  <h2>আজকের অনুপ্রেরণা ✨</h2>
+  <div class="quote" id="quoteText">
+    "ছোট ছোট পদক্ষেপই একদিন বড় সাফল্য এনে দেয়।"
+  </div>
+  <button onclick="newQuote()">নতুন কথা দেখুন</button>
+</section>
+
+<section class="card">
+  <h2>নিজের জন্য একটু সময় 🌿</h2>
+  <p>ধীরে শ্বাস নিন, কিছুক্ষণ থামুন, নিজেকে সময় দিন।</p>
+  <div class="emoji" id="breathEmoji">🌸</div>
+  <h3 id="breathText">একটু বিশ্রাম নিন</h3>
+  <button onclick="startBreathing()">শুরু করুন</button>
+  <button onclick="stopBreathing()">থামুন</button>
+</section>
+
+<section class="card" id="game">
+  <h2>ছোট্ট একটি খেলা 🎮</h2>
+  <p>১ থেকে ৫ এর মধ্যে একটি সংখ্যা অনুমান করুন।</p>
+  <input id="guess" type="number" min="1" max="5"
+  placeholder="১ থেকে ৫"
+  style="padding:13px;border:1px solid #ddd;border-radius:12px;width:130px;">
+  <br>
+  <button onclick="playGame()">খেলুন</button>
+  <div id="gameResult"></div>
+</section>
+
+<section class="card">
+  <h2>নিজের প্রতি ভালোবাসা 💝</h2>
+  <p class="quote">
+    আপনি যেমন, তেমনভাবেই মূল্যবান।
+    নিজের সঙ্গে ভালো ব্যবহার করতে ভুলবেন না।
+  </p>
+  <button onclick="alert('নিজের যত্ন নিতে ভুলবেন না! ❤️')">
+    আমি নিজেকে ভালোবাসি ❤️
+  </button>
+</section>
+
+</main>
+
+<footer>
+  <h3>🌈 মন ভালো করার জগৎ</h3>
+  <p>একটু হাসি, একটু ভালোবাসা, অনেকটা আনন্দ।</p>
+  <p>তৈরি করা হয়েছে ভালোবাসা দিয়ে 💖</p>
+  <p>© 2026 Happy World</p>
+</footer>
+
+<script>
+const surprises = [
+  "আপনার হাসিটা খুব সুন্দর! 😊",
+  "আজ নতুন কিছু শেখার দিন! 🌻",
+  "নিজের ওপর বিশ্বাস রাখুন। 💖",
+  "আপনার ছোট্ট চেষ্টাও গুরুত্বপূর্ণ। ✨",
+  "আপনার জন্য রইল এক ঝুড়ি ভালোবাসা! 🌸"
+];
+
+function surprise() {
+  const item = surprises[Math.floor(Math.random()*surprises.length)];
+  document.getElementById("surprise").innerText = item;
+}
+
+function chooseMood(button,mood) {
+  document.querySelectorAll(".mood").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+
+  const messages = {
+    "খুশি":"আপনার আনন্দ ধরে রাখুন। অন্যদের সঙ্গেও একটু আনন্দ ভাগ করুন! 😊",
+    "মন খারাপ":"নিজেকে একটু সময় দিন। কাছের কারও সঙ্গে কথা বলতে পারেন। ❤️",
+    "ক্লান্ত":"একটু বিশ্রাম নিন। সব কাজ একসঙ্গে করতে হবে না। 🌿",
+    "উৎসাহী":"দারুণ! আজ আপনার নতুন কিছু শেখার জন্য চমৎকার দিন! 🚀"
+  };
+
+  document.getElementById("moodResult").innerText = messages[mood];
+}
+
+const quotes = [
+  "স্বপ্ন দেখুন, চেষ্টা করুন, এগিয়ে যান। 🌟",
+  "প্রতিদিনের ছোট্ট উন্নতিই বড় সাফল্য। 🌱",
+  "হাল ছাড়বেন না, আপনার চেষ্টার মূল্য আছে। ❤️",
+  "নিজের গতিতে এগিয়ে যাওয়াও সাফল্য। 🌸",
+  "আজকের দিনটিও নতুন সম্ভাবনা নিয়ে এসেছে। ☀️"
+];
+
+function newQuote() {
+  const q = quotes[Math.floor(Math.random()*quotes.length)];
+  document.getElementById("quoteText").innerText = "“"+q+"”";
+}
+
+let breathingTimer;
+let breathIndex = 0;
+
+const breathingSteps = [
+  ["🌸","ধীরে শ্বাস নিন"],
+  ["🌼","ধীরে শ্বাস ছাড়ুন"],
+  ["💗","একটু বিশ্রাম নিন"]
+];
+
+function startBreathing() {
+  if (breathingTimer) return;
+
+  function updateBreathing() {
+    const step = breathingSteps[breathIndex];
+    document.getElementById("breathEmoji").innerText = step[0];
+    document.getElementById("breathText").innerText = step[1];
+    breathIndex = (breathIndex+1)%breathingSteps.length;
+  }
+
+  updateBreathing();
+  breathingTimer = setInterval(updateBreathing,4000);
+}
+
+function stopBreathing() {
+  clearInterval(breathingTimer);
+  breathingTimer = null;
+  document.getElementById("breathEmoji").innerText = "🌸";
+  document.getElementById("breathText").innerText = "একটু বিশ্রাম নিন";
+}
+
+function playGame() {
+  const input = Number(document.getElementById("guess").value);
+  const answer = Math.floor(Math.random()*5)+1;
+  const result = document.getElementById("gameResult");
+
+  if (!Number.isInteger(input) || input<1 || input>5) {
+    result.innerText = "১ থেকে ৫ এর মধ্যে সংখ্যা লিখুন।";
+  } else if (input===answer) {
+    result.innerText = "অসাধারণ! আপনি জিতে গেছেন! 🎉";
+  } else {
+    result.innerText = "আহা! সঠিক উত্তর ছিল "+answer+". আবার চেষ্টা করুন! 😊";
+  }
+}
+</script>
+
+</body>
+</html>
