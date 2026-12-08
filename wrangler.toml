@@ -1,0 +1,6 @@
+
+name = "shiny-dew-3e86"
+compatibility_date = "2026-12-08"
+
+[assets]
+directory = "./"
